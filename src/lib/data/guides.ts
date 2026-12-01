@@ -1,7 +1,7 @@
 import type { BackpackSearchCriteria } from "../products/provider";
 import { estimateBackpackCapacity } from "../calculators/backpack-capacity";
 import { airlines, getVerifiedPolicy } from "./airlines";
-import { packingItems } from "./packing-items";
+import { packingItems, trekkingGear, type PackingItemDefinition } from "./packing-items";
 import { bagFit, cabinZeroModels, type BagFit } from "./cabinzero";
 
 type Lang = "en" | "it";
@@ -13,10 +13,25 @@ type Kit = [itemId: string, quantity: number][];
 const liters = (value: number, language: Lang) =>
   `${(Math.round(value * 10) / 10).toLocaleString(language === "it" ? "it-IT" : "en-GB")} L`;
 
+/**
+ * Ski clothing and gear for the ski-week guide, not offered in the planner. Volumes are packed sizes,
+ * estimated like the planner's (goggles in their case; helmet and boots are the bulky items to rent).
+ */
+export const skiGear: PackingItemDefinition[] = [
+  { id: "ski-pants", category: "clothing", volumeLiters: 2.5, weightKg: 0.75, label: { en: "Ski pants", it: "Pantaloni da sci" } },
+  { id: "thermal-leggings", category: "clothing", volumeLiters: 0.5, weightKg: 0.15, label: { en: "Thermal leggings", it: "Calzamaglia termica" } },
+  { id: "ski-socks", category: "clothing", volumeLiters: 0.25, weightKg: 0.08, label: { en: "Ski socks", it: "Calze da sci" } },
+  { id: "ski-gloves", category: "accessories", volumeLiters: 1, weightKg: 0.25, label: { en: "Ski gloves and neck warmer", it: "Guanti da sci e scaldacollo" } },
+  { id: "goggles", category: "accessories", volumeLiters: 0.9, weightKg: 0.2, label: { en: "Goggles (in case)", it: "Maschera (con custodia)" } },
+  { id: "ski-helmet", category: "accessories", volumeLiters: 6, weightKg: 0.5, label: { en: "Ski helmet", it: "Casco da sci" } },
+  { id: "ski-boots", category: "footwear", volumeLiters: 12, weightKg: 3.5, label: { en: "Ski boots (pair)", it: "Scarponi da sci (paio)" } },
+];
+const kitItems = [...packingItems, ...trekkingGear, ...skiGear];
+
 /** Packed volume and the planner's suggested range for a 3-day kit packed "minimalist". */
 function kitEstimate(kit: Kit, tripDays: number) {
   const items = kit.map(([id, quantity]) => {
-    const item = packingItems.find((entry) => entry.id === id);
+    const item = kitItems.find((entry) => entry.id === id);
     if (!item) throw new Error(`Unknown packing item ${id}`);
     return { item, quantity };
   });

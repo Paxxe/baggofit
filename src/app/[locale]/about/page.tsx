@@ -5,6 +5,7 @@ import { ArrowRight, Backpack, Luggage } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getMessages, locales } from "@/lib/i18n";
+import { company, companyLine } from "@/lib/company";
 
 export const instant = false;
 
@@ -14,11 +15,20 @@ const copy = {
     metaDescription: "Baggofit ti aiuta a trovare lo zaino o il trolley giusto per i tuoi viaggi e per tutti i giorni, confrontando prodotti da tantissimi negozi online.",
     title: "Lo zaino e il trolley giusti, senza girare cento siti.",
     lede: "Baggofit è un servizio gratuito che ti aiuta a trovare zaini e trolley adatti ai tuoi viaggi o all'uso di tutti i giorni. Ci dici come viaggi e cosa porti, noi calcoliamo la misura che ti serve e ti proponiamo i modelli giusti da tantissimi negozi online, tutti in un unico posto.",
-    problemTitle: "Perché esiste Baggofit",
+    problemTitle: "Perché è nato Baggofit",
     problem: [
-      "Scegliere uno zaino o un trolley sembra facile, finché non ci provi. Ogni sito usa misure diverse, i litri dichiarati non dicono quanto ci sta davvero, e le regole del bagaglio a mano cambiano da compagnia a compagnia.",
-      "Il risultato? Ore passate ad aprire schede, confrontare tabelle e sperare che al gate il bagaglio entri nel misuratore. Baggofit nasce per togliere di mezzo questa fatica.",
+      "Baggofit nasce da un problema che ho avuto io. Nel 2026, preparando un viaggio in Corea, ho cercato lo zaino giusto da portare in aereo e mi sono ritrovato con decine di schede aperte: ogni negozio indicava le misure in modo diverso, i litri dichiarati non dicevano quanto ci stava davvero e le regole del bagaglio a mano cambiavano da una compagnia all'altra.",
+      "Mancava un posto unico dove dire “viaggio così, porto queste cose” e ricevere la misura giusta e i modelli che la rispettano. Da quel viaggio è nata l'idea di Baggofit: lo strumento che avrei voluto avere io.",
     ],
+    behindTitle: "Come funziona, dietro le quinte",
+    behind: [
+      ["Il catalogo di Shopify", "Cerchiamo i prodotti nel catalogo globale di Shopify, che raccoglie gli articoli venduti da moltissimi negozi online, dai siti ufficiali dei brand agli shop specializzati. A queste ricerche aggiungiamo i negozi ufficiali di alcuni marchi da viaggio."],
+      ["Leggiamo le schede prodotto", "Ogni negozio scrive le schede a modo suo. Da titolo e descrizione ricaviamo capienza in litri, misure esterne, peso a vuoto e dimensione del laptop. Se un dato è ambiguo lo lasciamo vuoto invece di indovinarlo, e se stimiamo i litri dalle misure lo segnaliamo."],
+      ["Confrontiamo con le regole verificate", "Le misure di ogni prodotto vengono confrontate con le regole del bagaglio a mano che controlliamo sui siti ufficiali delle compagnie. Un bagaglio risulta “adatto” solo se sia la regola sia le misure del prodotto sono note."],
+      ["Ordiniamo i risultati", "I modelli sono ordinati in base a quanto rispettano capienza, misure e uso che ci hai indicato, alternando marche diverse. Prezzi e disponibilità arrivano direttamente dai negozi."],
+    ],
+    whoTitle: "Chi c'è dietro",
+    who: (place: string) => `Baggofit è un progetto indipendente con base in ${place}. Le guide e i configuratori li scriviamo e li aggiorniamo noi: quando una compagnia cambia le regole, aggiorniamo la pagina e la data del controllo.`,
     whatTitle: "Cosa facciamo per te",
     what: [
       ["Calcoliamo la misura giusta", "Partiamo da quello che porti davvero (vestiti, laptop, beauty, scarpe) e dalla durata del viaggio, e ti diciamo quanti litri ti servono. Niente “prendi il più grande, non si sa mai”."],
@@ -54,11 +64,20 @@ const copy = {
     metaDescription: "Baggofit helps you find the right backpack or suitcase for your trips and everyday life, comparing products from lots of online stores.",
     title: "The right backpack and suitcase, without visiting a hundred sites.",
     lede: "Baggofit is a free service that helps you find backpacks and suitcases that suit your trips or everyday life. Tell us how you travel and what you carry: we work out the size you need and show you the right models from lots of online stores, all in one place.",
-    problemTitle: "Why Baggofit exists",
+    problemTitle: "Why Baggofit started",
     problem: [
-      "Choosing a backpack or a suitcase looks easy until you try. Every site measures differently, advertised liters don't tell you what really fits, and cabin baggage rules change from airline to airline.",
-      "The result? Hours of open tabs, comparing tables and hoping the bag fits the sizer at the gate. Baggofit exists to take that hassle away.",
+      "Baggofit started with a problem I had myself. In 2026, getting ready for a trip to Korea, I looked for the right backpack to take on the plane and ended up with dozens of open tabs: every store gave sizes differently, the advertised liters didn't say what really fitted, and cabin baggage rules changed from one airline to the next.",
+      "There was no single place to say “this is how I travel, this is what I carry” and get the right size and the models that meet it. That trip gave me the idea for Baggofit: the tool I wished I'd had.",
     ],
+    behindTitle: "How it works behind the scenes",
+    behind: [
+      ["Shopify's catalog", "We search for products in Shopify's global catalog, which brings together items sold by a great many online stores, from brands' official sites to specialist shops. On top of that we search the official stores of a few travel brands."],
+      ["We read the product pages", "Every store writes its product pages differently. From the title and description we pick out capacity in liters, outer size, empty weight and laptop size. If a figure is ambiguous we leave it blank rather than guess, and when we estimate liters from the size we flag it."],
+      ["We compare with verified rules", "Each product's size is compared with the cabin baggage rules we check on the airlines' official sites. A bag is shown as a fit only when both the rule and the product's size are known."],
+      ["We rank the results", "Models are ranked by how well they match the capacity, size and use you gave us, mixing different brands. Prices and availability come straight from the stores."],
+    ],
+    whoTitle: "Who's behind it",
+    who: (place: string) => `Baggofit is an independent project based in ${place}. We write and update the guides and planners ourselves: when an airline changes its rules, we update the page and the date of the check.`,
     whatTitle: "What we do for you",
     what: [
       ["We work out the right size", "We start from what you actually carry (clothes, laptop, toiletries, shoes) and how long you're away, and tell you how many liters you need. No “get the biggest, just in case”."],
@@ -122,6 +141,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <h2>{t.problemTitle}</h2>
         {t.problem.map((paragraph) => <p key={paragraph} className="about-text">{paragraph}</p>)}
 
+        <h2>{t.behindTitle}</h2>
+        <div className="content-columns">{t.behind.map(([title, body]) => <section key={title}><h2>{title}</h2><p>{body}</p></section>)}</div>
+
         <h2>{t.whatTitle}</h2>
         <div className="content-columns">{t.what.map(([title, body]) => <section key={title}><h2>{title}</h2><p>{body}</p></section>)}</div>
 
@@ -133,6 +155,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
         <h2>{t.promisesTitle}</h2>
         <div className="content-columns">{t.promises.map(([title, body]) => <section key={title}><h2>{title}</h2><p>{body}</p></section>)}</div>
+
+        <h2>{t.whoTitle}</h2>
+        <p className="about-text">{t.who(company.city ? `${company.city}, ${company.country[lang]}` : company.country[lang])}</p>
+        <p className="about-text">{companyLine(lang)}</p>
 
         <div className="about-final">
           <h2>{t.ctaTitle}</h2>
