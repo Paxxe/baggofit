@@ -335,6 +335,7 @@ function liquidsAirportTable(language: Lang) {
       ["Roma Fiumicino", up2, it ? "Dal 26 luglio 2025, secondo ADR. Voli per USA e Israele: segnalato il limite di 100 ml" : "Since 26 July 2025, according to ADR. Flights to the US and Israel: 100 ml limit reported"],
       ["Milano Linate", up2, it ? "Dal 26 luglio 2025" : "Since 26 July 2025"],
       ["Milano Malpensa T1", up2, it ? "Dal 26 luglio 2025" : "Since 26 July 2025"],
+      ["Napoli Capodichino", up2, it ? "Dal 1° dicembre 2026, con 10 nuovi scanner 3D; anche l'elettronica resta nello zaino" : "Since 1 December 2026, with 10 new 3D scanners; electronics can also stay in the bag"],
       ["Milano Malpensa T2", ml100, it ? "2 L solo al fast track, secondo la stampa locale" : "2 L only at fast track, according to local press"],
       [it ? "Bologna, Torino" : "Bologna, Turin", it ? "Da verificare" : "Check first", it ? "Citati dalla stampa, non sempre per tutti i varchi" : "Mentioned by the press, not always at every lane"],
       [it ? "Gran parte degli altri aeroporti UE" : "Most other EU airports", ml100, it ? "La regola standard della Commissione europea" : "The European Commission's standard rule"],
@@ -2742,7 +2743,7 @@ export const guides: TravelGuide[] = [
   {
     slug: "liquids-hand-luggage-100ml-rule",
     published: "2026-11-25",
-    updated: "2026-11-25",
+    updated: "2026-12-03",
     category: { en: "Airline baggage", it: "Bagaglio aereo" },
     title: {
       en: "Liquids in hand luggage: the 100 ml rule and the airports that allow 2 liters",
@@ -2758,7 +2759,7 @@ export const guides: TravelGuide[] = [
           heading: "La risposta breve",
           paragraphs: [
             "Nell'Unione europea la regola standard non è cambiata: ogni contenitore di liquidi può avere al massimo 100 ml, e tutti devono stare in una busta trasparente richiudibile da 1 litro.",
-            "Dal 26 luglio 2025 alcuni aeroporti con scanner di nuova generazione, tra cui Roma Fiumicino e Milano Linate, accettano contenitori fino a 2 litri. Ma vale solo in quegli scali, e al ritorno conta l'aeroporto da cui riparti. Se non sei sicuro, prepara il bagaglio come se valesse la regola dei 100 ml.",
+            "Dal 26 luglio 2025 alcuni aeroporti con scanner di nuova generazione, tra cui Roma Fiumicino e Milano Linate, accettano contenitori fino a 2 litri; dal 1° dicembre 2026 anche Napoli Capodichino. Ma vale solo in quegli scali, e al ritorno conta l'aeroporto da cui riparti. Se non sei sicuro, prepara il bagaglio come se valesse la regola dei 100 ml.",
           ],
         },
         {
@@ -2832,7 +2833,7 @@ export const guides: TravelGuide[] = [
           heading: "The short answer",
           paragraphs: [
             "In the European Union the standard rule hasn't changed: each liquid container can hold at most 100 ml, and they all go in one resealable clear bag of 1 liter.",
-            "Since 26 July 2025 some airports with new-generation scanners, including Rome Fiumicino and Milan Linate, accept containers up to 2 liters. But that only applies at those airports, and on the way back the airport you leave from is what counts. If you're not sure, pack as if the 100 ml rule applies.",
+            "Since 26 July 2025 some airports with new-generation scanners, including Rome Fiumicino and Milan Linate, accept containers up to 2 liters; since 1 December 2026, Naples Capodichino does too. But that only applies at those airports, and on the way back the airport you leave from is what counts. If you're not sure, pack as if the 100 ml rule applies.",
           ],
         },
         {
@@ -2913,14 +2914,14 @@ export const guides: TravelGuide[] = [
     faq: {
       it: [
         { question: "La regola dei 100 ml è stata abolita?", answer: "No. Nell'UE resta la regola standard. Solo alcuni aeroporti con scanner di nuova generazione accettano contenitori fino a 2 litri, e non sempre su tutti i varchi." },
-        { question: "In quali aeroporti italiani posso portare 2 litri?", answer: "Dal 26 luglio 2025 Roma Fiumicino, Milano Linate e Malpensa Terminal 1; la stampa cita anche Bologna e Torino (fast track). La lista cambia: controlla il sito dell'aeroporto prima di partire." },
+        { question: "In quali aeroporti italiani posso portare 2 litri?", answer: "Dal 26 luglio 2025 Roma Fiumicino, Milano Linate e Malpensa Terminal 1, e dal 1° dicembre 2026 Napoli Capodichino; la stampa cita anche Bologna e Torino (fast track). La lista cambia: controlla il sito dell'aeroporto prima di partire." },
         { question: "Un tubetto da 150 ml mezzo vuoto passa?", answer: "No, con la regola dei 100 ml conta la capienza del contenitore, non quanto ne resta dentro." },
         { question: "La borraccia si può portare?", answer: "Sì, vuota. La riempi dopo i controlli, alle fontanelle o ai bar dell'area imbarchi." },
         { question: "E al ritorno?", answer: "Vale la regola dell'aeroporto da cui riparti. Se ha scanner tradizionali, torna il limite dei 100 ml, anche se all'andata hai portato 2 litri." },
       ],
       en: [
         { question: "Has the 100 ml rule been scrapped?", answer: "No. The standard rule still applies in the EU. Only some airports with new-generation scanners accept containers up to 2 liters, and not always at every lane." },
-        { question: "Which Italian airports allow 2 liters?", answer: "Since 26 July 2025, Rome Fiumicino, Milan Linate and Malpensa Terminal 1; the press also mentions Bologna and Turin (fast track). The list changes: check the airport's website before you fly." },
+        { question: "Which Italian airports allow 2 liters?", answer: "Since 26 July 2025, Rome Fiumicino, Milan Linate and Malpensa Terminal 1, and since 1 December 2026 Naples Capodichino; the press also mentions Bologna and Turin (fast track). The list changes: check the airport's website before you fly." },
         { question: "Does a half-empty 150 ml tube get through?", answer: "No: under the 100 ml rule the container's capacity counts, not how much is left in it." },
         { question: "Can I bring a water bottle?", answer: "Yes, empty. Fill it after security, at the fountains or cafés in the departure area." },
         { question: "What about the way back?", answer: "The rule of the airport you leave from applies. If it has standard scanners, the 100 ml limit is back, even if you carried 2 liters on the way out." },
